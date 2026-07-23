@@ -3,7 +3,7 @@
 ```sh
 bastille create phpmyadmin 14.1-RELEASE YourIP-Bastille
 bastille bootstrap https://github.com/bastille-templates/phpmyadmin
-bastille template phpmyadmin bastille-templates/phpmyadmin
+bastille template phpmyadmin bastille-templates/phpmyadmin --args PHP_V=82
 ```
 
 ## License

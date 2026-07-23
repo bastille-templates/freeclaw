@@ -1,10 +1,10 @@
-ARG PHP_V=php82
+ARG PHP_V=82
 
 # install required
 INCLUDE https://github.com/bastille-templates/apache
 INCLUDE https://github.com/bastille-templates/php
 
-PKG phpMyAdmin5-${PHP_V} ${PHP_V}-mysqli ${PHP_V}-fileinfo ${PHP_V}-session ${PHP_V}-curl
+PKG phpMyAdmin5-php${PHP_V} php${PHP_V}-mysqli php${PHP_V}-fileinfo php${PHP_V}-session php${PHP_V}-curl
 
 # copy files
 CP root /
@@ -37,6 +37,7 @@ CMD rm /root/bootstrap.sh
 #CMD mysql -u root -e "GRANT ALL PRIVILEGES on phpmyadmin.* to pma@'localhost'"
 #CMD mysql -u root -e "FLUSH PRIVILEGES"
 #CMD cd /usr/local/www/phpMyAdmin/sql && mysql < create_tables.sql
+
 CMD sed -i '' 's%Require ip 127.0.0.1 xx.xx.xx.xx%Require ip 127.0.0.1 ${JAIL_IP}%g' /usr/local/etc/apache24/Includes/phpmyadmin.conf
 CMD cp /usr/local/etc/apache24/Includes/phpmyadmin.conf.sample /usr/local/etc/apache24/Includes/phpmyadmin.conf
 CMD chown -R www:www /usr/local/www/phpMyAdmin
