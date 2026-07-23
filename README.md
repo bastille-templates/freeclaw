@@ -6,6 +6,8 @@ bastille bootstrap https://github.com/bastille-templates/phpmyadmin
 bastille template phpmyadmin bastille-templates/phpmyadmin --args PHP_V=82
 ```
 
+- Apache to PHP-FPM Socket
+
 ## License
 
 This project is licensed under the BSD-3-Clause license.

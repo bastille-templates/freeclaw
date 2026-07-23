@@ -10,7 +10,7 @@ PKG phpMyAdmin5-php${PHP_V} php${PHP_V}-mysqli php${PHP_V}-fileinfo php${PHP_V}-
 CP root /
 CP usr /
 
-# Apache configuration PHP
+# Apache configuration PHP disablle prefork, enable event 
 CMD sed -i '' '/mod_mpm_event.so/s/#LoadModule/LoadModule/' /usr/local/etc/apache24/httpd.conf
 CMD sed -i '' '/mod_mpm_prefork.so/s/LoadModule/#LoadModule/' /usr/local/etc/apache24/httpd.conf
 CMD sed -i '' '/mod_proxy.so/s/#LoadModule/LoadModule/' /usr/local/etc/apache24/httpd.conf
